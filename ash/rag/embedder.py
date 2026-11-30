@@ -116,11 +116,15 @@ class Embedder:
         base = self.model
         if base.endswith(("-passage", "-query")):
             return base
-        if (
-            "nv-embedqa" in base
-            or "embedqa" in base
-            or "nemotron-embed" in base
-            or "nemotron-3-embed" in base
-        ):
+        # NIM EmbedQA / Nemotron Embed 系は -passage / -query サフィックスが必要
+        lowered = base.lower()
+        # nv-embedqa / embedqa / nemotron*embed（3 / 3.5 等）をまとめて判定
+        needs_suffix = (
+            "nv-embedqa" in lowered
+            or "embedqa" in lowered
+            or ("nemotron" in lowered and "embed" in lowered)
+        )
+        # 該当モデルなら LM Studio 向けにモード付き名前へ変換
+        if needs_suffix:
             return f"{base}-{input_type}"
         return base

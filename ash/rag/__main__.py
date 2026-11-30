@@ -88,7 +88,8 @@ async def cmd_bootstrap(args: argparse.Namespace, support: SupportConfig) -> int
             return 1
         support.embedding_api_key = key
         if not args.model:
-            support.embedding_model = "nvidia/nemotron-3-embed-1b"
+            # NIM 既定は EOL 済み 3-embed ではなく後継 3.5-embed
+            support.embedding_model = "nvidia/nemotron-3.5-embed-1b"
     if args.model:
         support.embedding_model = args.model
 

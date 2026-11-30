@@ -170,7 +170,7 @@ github:
 - 手動ドキュメント: Discord に txt/md 等を投げて `/ash rag ingest <メッセージID or リンク>`
 - 過去サポート: `/ash rag history` でフォーラムの過去スレ（解決済み・未解決・アーカイブ含む）を取り込み
 - 初回: `bootstrap_rag.bat`（LM Studio）または `python -m ash.rag bootstrap`
-- 本番揃え: `/ash rag rebuild-nim`（NIM 全文再構築、40RPM）。`local_repo_path` が空なら GitHub から取得。手動取り込み・過去サポートは rebuild 後も残る
+- 本番揃え: `/ash rag rebuild-nim`（NIM 全文再構築、40RPM）。埋め込み既定は `nvidia/nemotron-3.5-embed-1b`（旧 `nemotron-3-embed-1b` は EOL）。`local_repo_path` が空なら GitHub から取得。手動取り込み・過去サポートは rebuild 後も残る。モデル変更時も rebuild-nim 必須
 - リリース Webhook: 対象 repo の published で差分 sync（ローカル無ければ Compare API）。ヘルプはリリースと独立に毎回再取得
 
 ## 管理コマンド

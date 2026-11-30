@@ -228,7 +228,7 @@ class SupportConfig:
     help_include_globs: list[str] = field(default_factory=list)
     include_globs: list[str] = field(default_factory=list)
     exclude_globs: list[str] = field(default_factory=list)
-    embedding_model: str = "nvidia/nemotron-3-embed-1b"
+    embedding_model: str = "nvidia/nemotron-3.5-embed-1b"
     embedding_base_url: str = ""
     embedding_api_key: str = ""
     top_k: int = 8

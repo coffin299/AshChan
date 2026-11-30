@@ -70,9 +70,11 @@ winget install Python.Python.3.11
 | `support.local_repo_path` | 任意。空なら GitHub リモートから取得（`support.repo`） |
 | `support.repo` | 既定 `coffin299/VRCast` |
 | `support.github_token` | GitHub API 用トークン（remote 取得の推奨）。`GITHUB_TOKEN` 環境変数でも可 |
+| `support.embedding_model` | 既定 `nvidia/nemotron-3.5-embed-1b`（旧 `nemotron-3-embed-1b` は EOL / HTTP 410） |
 
 3. 初回インデックス: ローカルなら `bootstrap_rag.bat`（LM Studio）、本番は `/ash rag rebuild-nim`（パス空でも GitHub から取得可）。ヘルプサイト（`webpage` ブランチ）も同時に取り込む
 4. 以降は GitHub Releases Webhook または `/ash rag sync` で差分更新
+5. 埋め込みモデルを変えたら **必ず** `/ash rag rebuild-nim`（差分 sync だけでは旧ベクトルと混ざる）
 
 ボットにはフォーラムでの「メッセージ送信」「スレッド管理」（タグ付与・アーカイブ）権限が必要です。
 

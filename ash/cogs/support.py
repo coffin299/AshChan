@@ -246,8 +246,9 @@ class SupportCog(commands.Cog):
         model = cfg.embedding_model
         if force_nim or kind == "rebuild-nim":
             base_url = "https://integrate.api.nvidia.com/v1"
+            # NIM 以外のローカル名なら後継の既定 embed モデルへ寄せる
             model = (
-                model if "nvidia/" in model else "nvidia/nemotron-3-embed-1b"
+                model if "nvidia/" in model else "nvidia/nemotron-3.5-embed-1b"
             )
             api_key = (
                 self.bot.config.llm.api_key
