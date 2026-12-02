@@ -75,6 +75,7 @@ winget install Python.Python.3.11
 3. 初回インデックス: ローカルなら `bootstrap_rag.bat`（LM Studio）、本番は `/ash rag rebuild-nim`（パス空でも GitHub から取得可）。ヘルプサイト（`webpage` ブランチ）も同時に取り込む
 4. 以降は GitHub Releases Webhook または `/ash rag sync` で差分更新
 5. 埋め込みモデルを変えたら **必ず** `/ash rag rebuild-nim`（差分 sync だけでは旧ベクトルと混ざる）
+6. rebuild 中に `422 input rejected by content safety screening` が出ても、該当チャンクだけスキップして続行する（全体失敗にはしない）
 
 ボットにはフォーラムでの「メッセージ送信」「スレッド管理」（タグ付与・アーカイブ）権限が必要です。
 

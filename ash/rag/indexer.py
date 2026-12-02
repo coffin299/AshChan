@@ -552,10 +552,27 @@ class RagIndexer:
         if not chunks:
             await self.store.delete_path(rel)
             return 0
+        # セーフティ拒否チャンクは None（rebuild 全体は落とさない）
         vectors = await self.embedder.embed_passages([c.text for c in chunks])
+        # 通ったチャンクだけ DB へ載せる（index は元チャンク番号を維持）
         payload = [
-            (c.index, c.text, vectors[i]) for i, c in enumerate(chunks)
+            (c.index, c.text, vec)
+            for c, vec in zip(chunks, vectors)
+            if vec is not None
         ]
+        skipped = len(chunks) - len(payload)
+        # 一部でも弾かれたらパス単位でログに残す
+        if skipped:
+            log.warning(
+                "content safety skipped %s/%s chunks in %s",
+                skipped,
+                len(chunks),
+                rel,
+            )
+        # 全拒否なら当該パスを空にして次ファイルへ進む
+        if not payload:
+            await self.store.delete_path(rel)
+            return 0
         return await self.store.replace_file_chunks(rel, tag, digest, payload)
 
     def _owner_repo(self) -> tuple[str, str]:

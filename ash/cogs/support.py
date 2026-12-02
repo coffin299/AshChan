@@ -273,7 +273,10 @@ class SupportCog(commands.Cog):
                 n = await indexer.bootstrap(
                     tag=tag, force=True, on_progress=on_progress
                 )
-                summary = f"rebuild-nim 完了 tag=`{tag}` chunks={n}"
+                # セーフティで飛ばした件数があれば完了通知に載せる
+                skipped = indexer.embedder.skipped_safety
+                skip_note = f" skipped_safety={skipped}" if skipped else ""
+                summary = f"rebuild-nim 完了 tag=`{tag}` chunks={n}{skip_note}"
             elif kind == "history":
                 threads_n, chunk_n = await self._index_support_history(
                     indexer,
@@ -281,14 +284,20 @@ class SupportCog(commands.Cog):
                     include_archived=include_archived,
                     on_progress=on_progress,
                 )
+                skipped = indexer.embedder.skipped_safety
+                skip_note = f" skipped_safety={skipped}" if skipped else ""
                 summary = (
-                    f"history 完了 threads={threads_n} chunks={chunk_n}"
+                    f"history 完了 threads={threads_n} chunks={chunk_n}{skip_note}"
                 )
             else:
                 prev, target, n = await indexer.compare_and_sync(
                     to_tag=to_tag, on_progress=on_progress
                 )
-                summary = f"sync 完了 {prev or '-'}→`{target}` chunks≈{n}"
+                skipped = indexer.embedder.skipped_safety
+                skip_note = f" skipped_safety={skipped}" if skipped else ""
+                summary = (
+                    f"sync 完了 {prev or '-'}→`{target}` chunks≈{n}{skip_note}"
+                )
             self.invalidate_retriever()
             await self.bot.notifier.notify_public(
                 make_embed("RAG 完了", summary, COLOR_INFO)
